@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const presensiItemSchema = z.object({
   anggota_id: z.string().uuid(),
-  status: z.enum(['Hadir', 'Sakit', 'Alpa', 'Terlambat']),
+  status: z.enum(['Hadir', 'Izin', 'Sakit', 'Alpa', 'Terlambat']),
   keterangan: z.string().optional(),
   uang_kas: z.number().int().min(0).max(1000000000).optional().nullable(),
 });

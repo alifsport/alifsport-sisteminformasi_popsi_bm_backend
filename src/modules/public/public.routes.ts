@@ -46,6 +46,7 @@ router.get('/tanggal', async (req: AuthRequest, res: Response, next: NextFunctio
       SELECT tanggal,
         COUNT(*)::int AS total,
         COUNT(*) FILTER (WHERE status = 'Hadir')::int AS hadir,
+        COUNT(*) FILTER (WHERE status = 'Izin')::int AS izin,
         COUNT(*) FILTER (WHERE status = 'Sakit')::int AS sakit,
         COUNT(*) FILTER (WHERE status = 'Alpa')::int AS alpa,
         COUNT(*) FILTER (WHERE status = 'Terlambat')::int AS terlambat
